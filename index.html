@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shivendra Srivastava | Software Engineer &amp; Computer Vision</title>
+  <meta name="description" content="I’m Shivendra Srivastava. Explore my real-time object tracking project with Python, YOLOv8 and OpenCV, and try a twelve-frame parcel counting example.">
+  <meta name="theme-color" content="#111315">
+  <link rel="canonical" href="https://shivendraaaa.github.io/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shivendra Srivastava | Software Engineer &amp; Computer Vision">
+  <meta property="og:description" content="One parcel. Twelve frames. One count. Try my interactive example and explore my Python and computer vision projects.">
+  <meta property="og:url" content="https://shivendraaaa.github.io/">
+  <meta property="og:image" content="https://shivendraaaa.github.io/assets/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shivendra Srivastava, Software Engineer · Computer Vision. Parcel ID 07 has crossed the counting line.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shivendra Srivastava",
+    "url": "https://shivendraaaa.github.io/",
+    "jobTitle": "Software Engineer",
+    "knowsAbout": ["Python", "Computer Vision", "Machine Learning"],
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Graphic Era Deemed to be University"},
+    "sameAs": [
+      "https://github.com/Shivendraaaa",
+      "https://www.linkedin.com/in/shivendra-srivastava-72101124a/",
+      "https://leetcode.com/u/Shivendrasrivastava/"
+    ]
+  }
+  </script>
+  <script defer src="./script.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Reusable line icons. All links have visible text. -->
+  <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13.9 4-4M8.5 10.8 5 14.3a3.5 3.5 0 0 0 5 5l3.5-3.5m-3-7.6L14 4.7a3.5 3.5 0 1 1 5 5l-3.5 3.5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+  </svg>
+
+  <!-- Masthead -->
+  <header class="wrap masthead">
+    <h1><a href="#top"><img src="./assets/favicon.svg" width="36" height="36" alt="">Shivendra Srivastava</a></h1>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- Introduction. The secondary action goes directly to my LinkedIn profile. -->
+    <div class="opening">
+      <div class="intro">
+        <p class="role">Software Engineer · Computer Vision</p>
+        <p class="pitch">I build software that tracks moving objects across <span>video frames.</span></p>
+        <p class="about">My projects range from real-time object tracking to a desktop tool that shows what’s slowing down a computer.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          <a class="button" href="https://www.linkedin.com/in/shivendra-srivastava-72101124a/" aria-label="Contact me on LinkedIn">Contact me <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Self-contained demonstration. The SVG and text start on frame 8. -->
+      <section class="demo" aria-labelledby="demo">
+        <h2 id="demo">One parcel. Twelve frames. One count.</h2>
+        <figure>
+          <svg class="conveyor" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="belt-title belt-description">
+            <title id="belt-title">Tracking a parcel on a conveyor</title>
+            <desc id="belt-description">At frame 8, parcel ID 07 has crossed the dashed counting line. Count 1.</desc>
+            <defs>
+              <!-- A lightly textured belt, machined rails and inset fasteners. -->
+              <linearGradient id="belt" x2="0" y2="1">
+                <stop stop-color="#a39e91"/>
+                <stop offset=".07" stop-color="#ded9cd"/>
+                <stop offset=".33" stop-color="#e9e5da"/>
+                <stop offset=".86" stop-color="#e5e0d5"/>
+                <stop offset="1" stop-color="#c3bfb5"/>
+              </linearGradient>
+              <pattern id="slats" width="72" height="180" x="28" patternUnits="userSpaceOnUse">
+                <path d="M1 0v180" stroke="#534c41" opacity=".22" stroke-width="1.25"/>
+                <path d="M2.5 0v180" stroke="#fff" opacity=".7"/>
+                <path d="M5 0v180M69 0v180" stroke="#897b64" opacity=".08" stroke-width="2"/>
+              </pattern>
+              <linearGradient id="metal" x2="0" y2="1">
+                <stop stop-color="#fefdf7"/>
+                <stop offset=".18" stop-color="#d3cfc6"/>
+                <stop offset=".62" stop-color="#cbc7bd"/>
+                <stop offset=".89" stop-color="#adaaa1"/>
+                <stop offset="1" stop-color="#8c8a82"/>
+              </linearGradient>
+              <pattern id="studs" width="72" height="16" x="28" patternUnits="userSpaceOnUse">
+                <circle cx="37" cy="9" r="3.6" fill="#f8f4e9"/>
+                <circle cx="37" cy="8" r="3.6" fill="#827f77"/>
+                <circle cx="37" cy="8" r="2.6" fill="#c3bfb6"/>
+                <path d="m35.6 9.4 2.8-2.8" stroke="#807d75" stroke-width="1.2"/>
+                <path d="M1 0v16" stroke="#8e8a82" opacity=".4"/>
+              </pattern>
+              <g id="rail">
+                <path d="M0 0H560" stroke="#bdb9b0" stroke-width="2"/>
+                <rect width="560" height="16" fill="url(#metal)"/>
+                <rect width="560" height="16" fill="url(#studs)"/>
+                <path d="M0 16h560" stroke="#88857c" stroke-width="1.5"/>
+                <path d="M0 17.5h560" stroke="#fffefa"/>
+              </g>
+              <linearGradient id="paper" x2=".24" y2="1">
+                <stop stop-color="#deb17b"/>
+                <stop offset=".5" stop-color="#d9a468"/>
+                <stop offset="1" stop-color="#c68b4b"/>
+              </linearGradient>
+              <linearGradient id="tape">
+                <stop stop-color="#f1d09a"/>
+                <stop offset=".46" stop-color="#f8dca8"/>
+                <stop offset=".56" stop-color="#f3d197"/>
+                <stop offset="1" stop-color="#edc287"/>
+              </linearGradient>
+              <filter id="grain" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch" seed="7"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
+              <filter id="shadow" x="-30%" y="-30%" width="170%" height="190%">
+                <feGaussianBlur stdDeviation="4"/>
+              </filter>
+              <g id="direction" fill="none" stroke="#9f9b8f" stroke-width="3.5" opacity=".64">
+                <path d="m-12-9 9 9-9 9m12-18 9 9-9 9"/>
+              </g>
+            </defs>
+          
+            <rect width="560" height="250" fill="#f5f2e9"/>
+            <rect y="39" width="560" height="172" fill="url(#belt)"/>
+            <rect y="39" width="560" height="172" fill="url(#slats)"/>
+            <use href="#direction" x="65" y="125"/>
+            <use href="#direction" x="209" y="125"/>
+            <use href="#direction" x="353" y="125"/>
+            <use href="#direction" x="497" y="125"/>
+            <use href="#rail" y="22"/>
+            <use href="#rail" transform="translate(0 228) scale(1 -1)"/>
+            <rect width="560" height="250" opacity=".095" filter="url(#grain)"/>
+          
+            <!-- The two tips mark the one counting line at x = 280. -->
+            <path d="M280 20V230" stroke="#126048" stroke-width="2.6" stroke-dasharray="7 5"/>
+            <path d="M272 9h16l-8 12z M272 241h16l-8-12z" fill="#126048"/>
+          
+            <!-- The entire tracked group moves together. The default is frame 8. -->
+            <g id="parcel" transform="translate(354 129)">
+              <rect x="-53" y="-36" width="113" height="89" rx="3" fill="#39230d" opacity=".34" filter="url(#shadow)"/>
+              <rect x="-55" y="-42" width="113" height="90" rx="2" fill="#935d2e"/>
+              <rect x="-56" y="-45" width="112" height="90" rx="2" fill="url(#paper)" stroke="#a36b38"/>
+              <path d="M-55 44v-88H55" fill="none" stroke="#f2cc94" stroke-width="1.5"/>
+              <path d="M-54-43l5 5m103-5-4 4M-55 44l5-5m105 5-4-4" stroke="#885024" opacity=".55"/>
+              <rect x="-56" y="-45" width="112" height="90" opacity=".26" filter="url(#grain)"/>
+              <!-- Translucent packing tape over the centre seam. -->
+              <path d="M-10-45h20v90h-20z" fill="url(#tape)" opacity=".94"/>
+              <path d="M0-45v90" stroke="#9d693d" stroke-width="1.25" opacity=".7"/>
+              <path d="M-10-44v88m19-88v88" stroke="#fff0c6" stroke-width="1.2" opacity=".5"/>
+              <path d="M-10 45h20v2.5h-20z" fill="#c59257"/>
+              <g transform="translate(-47 9) rotate(-3)">
+                <rect width="34" height="26" rx="1" fill="#89633c" opacity=".36" y="1.4"/>
+                <rect width="34" height="26" rx="1" fill="#fffaf0"/>
+                <path d="M4 5h16M4 8h11M4 21h25" stroke="#726e61" stroke-width="1.3"/>
+                <path d="M4 11v8m2-8v8m5-8v8m2-8v8m5-8v8m4-8v8m2-8v8m5-8v8" stroke="#3e3a33" stroke-width="1.1"/>
+                <path d="M8.5 11v8m7-8v8m11-8v8" stroke="#3e3a33" stroke-width="2"/>
+              </g>
+              <path d="M31 35h16M35 32V21m-3 4 3-4 3 4m5 7V21m-3 4 3-4 3 4" fill="none" stroke="#76512b" stroke-width="1.6"/>
+              <!-- Open corners mirror the small mark in the masthead. -->
+              <path d="M-47-53h-17v17m111-17h17v17M-47 55h-17V38m111 17h17V38" fill="none" stroke="#0b5844" stroke-width="3.2"/>
+              <rect x="-65.5" y="-80" width="69" height="24" rx="4" fill="#143b31"/>
+              <text x="-31" y="-62" text-anchor="middle" fill="#bcffe4" font-family="Consolas, monospace" font-size="18" font-weight="bold">ID 07</text>
+            </g>
+          </svg>
+
+          <div class="readout">
+            <label for="scrub" hidden>Scrub through 12 frames</label>
+            <output for="scrub" id="result" aria-live="off">
+              <span>Frame <b id="frame">08</b> / 12</span>
+              <span>Count <b id="count">1</b></span>
+            </output>
+          </div>
+          <div class="slider" hidden>
+            <input id="scrub" type="range" min="1" max="12" step="1" value="8" autocomplete="off">
+            <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <figcaption>Illustration using sample positions.</figcaption>
+        </figure>
+        <p class="explain">A detector sees a parcel in every frame. Tracking lets me count it once when it crosses the line.</p>
+        <div class="demo-links">
+          <a href="#object-tracking">See the tracking project <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          <details class="method">
+            <summary>How it works <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div class="method-body">
+              <p>I use twelve sample positions in JavaScript. The centre of ID 07 first crosses the line between frames 6 and 7. Each time you scrub, I start with an empty set of IDs and replay the frames up to your selection.</p>
+              <pre><code>if (previousX &lt; line &amp;&amp;
+    currentX &gt;= line &amp;&amp;
+    !counted.has(id)) {
+  counted.add(id);
+}</code></pre>
+              <p>This is a teaching example. My Python project works with video, and its results aren’t shown here.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Selected work. Keep the heading IDs stable for shared links. -->
+    <div class="crossing-rule" aria-hidden="true"></div>
+    <section class="section work" aria-labelledby="work">
+      <h2 id="work">Selected work</h2>
+      <article>
+        <span class="number" aria-hidden="true">01</span>
+        <div>
+          <h3 id="object-tracking"><a href="#object-tracking">Real-time object detection and tracking <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p class="stack">Python, YOLOv8, OpenCV</p>
+          <p class="summary">How do you follow the same object from one frame to the next? I paired YOLOv8 with Deep SORT in my Python prototype. The detector finds objects in a frame. The tracker links sightings of the same object across frames using an ID.</p>
+          <details>
+            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> How do I keep the video window responsive during detection?</summary>
+            <p>In my smaller YOLOv8 detector, a worker thread reads frames and runs the model. The main thread displays the latest annotated frame and listens for input. If the model takes longer, you can still close the window while the previous frame stays on screen. The trade-off is that the display can skip intermediate results. You can see the two loops and the lock they share in <a href="https://github.com/Shivendraaaa/realtime-object-detection-yolov8/blob/main/optimised8s.py">optimised8s.py</a>.</p>
+          </details>
+        </div>
+        <a class="source" href="https://github.com/Shivendraaaa/realtime-object-detection-yolov8"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source code <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </article>
+      <article>
+        <span class="number" aria-hidden="true">02</span>
+        <div>
+          <h3 id="performance-analyzer"><a href="#performance-analyzer">System Performance Analyzer <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p class="stack">Python, Tkinter, psutil, Matplotlib</p>
+          <p class="summary">Which process is slowing down my computer? I built a desktop tool that lets you spot a spike in CPU or memory use, inspect running processes and export a report.</p>
+          <details>
+            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> What can a CPU spike tell me about a single process?</summary>
+            <p>A machine-wide graph tells me when usage rose. To narrow down the cause, I paired Matplotlib graphs with process data from psutil. I can compare a spike with what’s running and save a report for later. If the process has already ended, the current process list alone can’t tell me what caused the spike.</p>
+          </details>
+        </div>
+      </article>
+      <article>
+        <span class="number" aria-hidden="true">03</span>
+        <div>
+          <h3 id="text-summarizer"><a href="#text-summarizer">AI Text Summarizer <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p class="stack">Python, TensorFlow, Tkinter</p>
+          <p class="summary">What survives when a paragraph becomes two sentences? I built a desktop app where you paste text, run a TensorFlow model on the CPU and read the shorter version.</p>
+          <details>
+            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> How would I check whether the summary kept the meaning?</summary>
+            <p>I chose CPU-only inference so the app can run on a computer without a dedicated GPU. That choice can mean a longer wait. To check the result, I’d compare names, numbers and conditions in both texts. A summary that drops the word “unless” can reverse the meaning of a sentence even when it keeps every number.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- Experience and education -->
+    <section class="section history" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="dates"><time datetime="2024-07">Jul</time> – <time datetime="2024-08">Aug 2024</time></p>
+          <div>
+            <h3>Machine Learning Intern</h3>
+            <p class="institution">Graphic Era University</p>
+            <p>I preprocessed data and evaluated models in MATLAB, including KNN for classification and K-means for clustering.</p>
+          </div>
+        </li>
+        <li>
+          <p class="dates"><time datetime="2022">2022</time> – <time datetime="2026">2026</time></p>
+          <div>
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <p class="institution">Graphic Era Deemed to be University, Dehradun, India</p>
+            <p>I graduated in 2026. I’m looking for an early-career software engineering role where I can work with Python, computer vision or applied machine learning.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Contact and public profiles -->
+    <section class="section contact" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p>Have a role where I could work on video, data or Python tools? <span>I’d love to hear about it.</span></p>
+      <div class="actions">
+        <a class="button primary" href="https://www.linkedin.com/in/shivendra-srivastava-72101124a/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Shivendraaaa">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://leetcode.com/u/Shivendrasrivastava/">LeetCode <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Shivendra Srivastava</span>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+  </footer>
+</body>
+</html>
