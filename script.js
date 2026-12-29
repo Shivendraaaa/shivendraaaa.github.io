@@ -44,3 +44,28 @@ slider.addEventListener("input", renderFrame);
 renderFrame();
 slider.parentElement.hidden = false;
 slider.labels[0].hidden = false;
+
+// The email link works without JavaScript. Report success only after a completed copy.
+const email = document.querySelector("#email");
+const copyButton = document.querySelector("#copy-email");
+const feedback = document.querySelector("#copy-status");
+let clearFeedback;
+
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  clearTimeout(clearFeedback);
+  const address = email.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(address);
+    feedback.textContent = "Email copied.";
+  } catch {
+    // Select the address so a visitor can still copy it when access is blocked.
+    const range = document.createRange();
+    range.selectNodeContents(email);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = "Address selected. Use Copy on your device.";
+  }
+  clearFeedback = setTimeout(() => { feedback.textContent = ""; }, 4500);
+});

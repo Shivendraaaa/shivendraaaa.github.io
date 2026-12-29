@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shivendra Srivastava | Software Engineer &amp; Computer Vision</title>
-  <meta name="description" content="I’m Shivendra Srivastava. Explore my real-time object tracking project with Python, YOLOv8 and OpenCV, and try a twelve-frame parcel counting example.">
+  <meta name="description" content="Shivendra Srivastava’s software engineering portfolio. Explore real-time object detection with Python, YOLOv8 and OpenCV, or try my GitHub Explorer app.">
+  <meta name="google-site-verification" content="qFwogLk1_QuB-Dp5JGwXPkxSM0w3UZQx3ax40QMyJSs">
   <meta name="theme-color" content="#111315">
   <link rel="canonical" href="https://shivendraaaa.github.io/">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -26,7 +27,7 @@
     "name": "Shivendra Srivastava",
     "url": "https://shivendraaaa.github.io/",
     "jobTitle": "Software Engineer",
-    "knowsAbout": ["Python", "Computer Vision", "Machine Learning"],
+    "knowsAbout": ["Python", "Computer Vision", "Machine Learning", "React", "Node.js", "REST APIs"],
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Graphic Era Deemed to be University"},
     "sameAs": [
       "https://github.com/Shivendraaaa",
@@ -60,15 +61,15 @@
   </header>
 
   <main id="main" class="wrap">
-    <!-- Introduction. The secondary action goes directly to my LinkedIn profile. -->
+    <!-- Introduction. The secondary action leads to email and social links. -->
     <div class="opening">
       <div class="intro">
         <p class="role">Software Engineer · Computer Vision</p>
         <p class="pitch">I build software that tracks moving objects across <span>video frames.</span></p>
-        <p class="about">My projects range from real-time object tracking to a desktop tool that shows what’s slowing down a computer.</p>
+        <p class="about">My projects range from classifying chest X-rays in Python to building a web app for exploring GitHub repositories.</p>
         <div class="actions">
           <a class="button primary" href="#work">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-          <a class="button" href="https://www.linkedin.com/in/shivendra-srivastava-72101124a/" aria-label="Contact me on LinkedIn">Contact me <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="button" href="#contact">Contact me <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
         </div>
       </div>
 
@@ -216,40 +217,58 @@
     <div class="crossing-rule" aria-hidden="true"></div>
     <section class="section work" aria-labelledby="work">
       <h2 id="work">Selected work</h2>
-      <article>
+      <article aria-labelledby="object-tracking">
         <span class="number" aria-hidden="true">01</span>
         <div>
-          <h3 id="object-tracking"><a href="#object-tracking">Real-time object detection and tracking <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
-          <p class="stack">Python, YOLOv8, OpenCV</p>
-          <p class="summary">How do you follow the same object from one frame to the next? I paired YOLOv8 with Deep SORT in my Python prototype. The detector finds objects in a frame. The tracker links sightings of the same object across frames using an ID.</p>
+          <h3 id="object-tracking"><a href="#object-tracking">Real-Time Object Detection System <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p class="stack">Python, YOLOv8, OpenCV<span class="period">Dec 2025 – Feb 2026</span></p>
+          <p class="summary">How do you follow the same object from one frame to the next? I built a live video detector with YOLOv8 and OpenCV. I checked its bounding boxes and labels against expected results across different scenes. The tracking prototype uses Deep SORT to link detections across frames by ID.</p>
           <details>
-            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> How do I keep the video window responsive during detection?</summary>
-            <p>In my smaller YOLOv8 detector, a worker thread reads frames and runs the model. The main thread displays the latest annotated frame and listens for input. If the model takes longer, you can still close the window while the previous frame stays on screen. The trade-off is that the display can skip intermediate results. You can see the two loops and the lock they share in <a href="https://github.com/Shivendraaaa/realtime-object-detection-yolov8/blob/main/optimised8s.py">optimised8s.py</a>.</p>
+            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> How do I keep the window responsive during detection?</summary>
+            <p>In my smaller detector, a worker thread reads video and runs the model. The main thread handles input and displays the latest result. If inference takes longer, the previous frame stays visible and the window still responds. The display may skip intermediate results. You can see both loops in <a href="https://github.com/Shivendraaaa/realtime-object-detection-yolov8/blob/main/optimised8s.py">optimised8s.py</a>.</p>
           </details>
         </div>
-        <a class="source" href="https://github.com/Shivendraaaa/realtime-object-detection-yolov8"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source code <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="project-links">
+          <a class="source" href="https://github.com/Shivendraaaa/realtime-object-detection-yolov8" aria-label="Source code for Real-Time Object Detection System"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source code <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
       </article>
-      <article>
+      <article aria-labelledby="github-explorer">
         <span class="number" aria-hidden="true">02</span>
         <div>
-          <h3 id="performance-analyzer"><a href="#performance-analyzer">System Performance Analyzer <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
-          <p class="stack">Python, Tkinter, psutil, Matplotlib</p>
-          <p class="summary">Which process is slowing down my computer? I built a desktop tool that lets you spot a spike in CPU or memory use, inspect running processes and export a report.</p>
+          <h3 id="github-explorer"><a href="#github-explorer">GitHub Explorer Application <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p class="stack">React.js, Vite, Node.js, Express.js, REST API<span class="period">May – Jun 2026</span></p>
+          <p class="summary">I built a search tool that turns a GitHub username into a profile and a sortable list of public repositories. I tested pagination, invalid usernames and rate limits by comparing the interface with the API responses.</p>
           <details>
-            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> What can a CPU spike tell me about a single process?</summary>
-            <p>A machine-wide graph tells me when usage rose. To narrow down the cause, I paired Matplotlib graphs with process data from psutil. I can compare a spike with what’s running and save a report for later. If the process has already ended, the current process list alone can’t tell me what caused the spike.</p>
+            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> What happens when two people search for the same username?</summary>
+            <p>I route requests through an Express server. Its <a href="https://github.com/Shivendraaaa/github_explorer/blob/main/server/src/utils/cache.js">in-memory cache</a> keeps each response for 60 seconds, so a second request can reuse it. That saves an API call, but a new repository or a recent change may take up to a minute to appear.</p>
+          </details>
+        </div>
+        <div class="project-links">
+          <a class="source" href="https://github.com/Shivendraaaa/github_explorer" aria-label="Source code for GitHub Explorer Application"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source code <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="source" href="https://github-explorer-q7aw.vercel.app/">Live demo <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+      <article aria-labelledby="chest-xray">
+        <span class="number" aria-hidden="true">03</span>
+        <div>
+          <h3 id="chest-xray"><a href="#chest-xray">Chest X-Ray Disease Classification System <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p class="stack">Python, TensorFlow, CNN<span class="period">Jun – Aug 2025</span></p>
+          <p class="summary">I trained a convolutional neural network to classify chest X-rays using the dataset labels COVID-19, pneumonia and normal. I evaluated it on unseen images and reviewed cases where the predicted label differed from the dataset label.</p>
+          <details>
+            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> How did I check whether the model could classify unfamiliar images?</summary>
+            <p>I kept the test images separate from the images used for training. For each mistake, I compared the prediction with the recorded label. This evaluation covers the held-out dataset. It doesn’t establish clinical performance.</p>
           </details>
         </div>
       </article>
-      <article>
-        <span class="number" aria-hidden="true">03</span>
+      <article aria-labelledby="text-summarizer">
+        <span class="number" aria-hidden="true">04</span>
         <div>
-          <h3 id="text-summarizer"><a href="#text-summarizer">AI Text Summarizer <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
-          <p class="stack">Python, TensorFlow, Tkinter</p>
-          <p class="summary">What survives when a paragraph becomes two sentences? I built a desktop app where you paste text, run a TensorFlow model on the CPU and read the shorter version.</p>
+          <h3 id="text-summarizer"><a href="#text-summarizer">AI Text Summarization Application <svg class="icon" aria-hidden="true"><use href="#link"/></svg></a></h3>
+          <p class="stack">Python, natural language processing<span class="period">Nov 2024 – Jan 2025</span></p>
+          <p class="summary">What survives when a paragraph becomes two sentences? I built a Python application that breaks text into tokens, scores sentences and selects the ones that carry the main ideas.</p>
           <details>
-            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> How would I check whether the summary kept the meaning?</summary>
-            <p>I chose CPU-only inference so the app can run on a computer without a dedicated GPU. That choice can mean a longer wait. To check the result, I’d compare names, numbers and conditions in both texts. A summary that drops the word “unless” can reverse the meaning of a sentence even when it keeps every number.</p>
+            <summary><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> When can a high-scoring sentence make a poor summary?</summary>
+            <p>A sentence can rank highly and still depend on an earlier sentence for context. I tested texts of different lengths and subjects, reviewed the cases where scoring missed important information and refined the scoring algorithm. Selecting existing sentences still limits how well the summary can connect ideas.</p>
           </details>
         </div>
       </article>
@@ -257,8 +276,16 @@
 
     <!-- Experience and education -->
     <section class="section history" aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
+      <h2 id="experience">Experience &amp; education</h2>
       <ol class="timeline">
+        <li>
+          <p class="dates"><time datetime="2026-04">Apr</time> – <time datetime="2026-06">Jun 2026</time></p>
+          <div>
+            <h3>Full Stack Developer Intern</h3>
+            <p class="institution">Webelio · Gurgaon</p>
+            <p>I turned client requirements into Next.js features, debugged REST API integrations and checked releases on Vercel, Render and Dokploy.</p>
+          </div>
+        </li>
         <li>
           <p class="dates"><time datetime="2024-07">Jul</time> – <time datetime="2024-08">Aug 2024</time></p>
           <div>
@@ -272,16 +299,45 @@
           <div>
             <h3>B.Tech in Computer Science and Engineering</h3>
             <p class="institution">Graphic Era Deemed to be University, Dehradun, India</p>
-            <p>I graduated in 2026. I’m looking for an early-career software engineering role where I can work with Python, computer vision or applied machine learning.</p>
+            <p>I graduated with a CGPA of 7.93/10. I’m looking for an early-career software engineering role in Python, computer vision or applied machine learning.</p>
           </div>
         </li>
       </ol>
+      <details class="education">
+        <summary>School education <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <p>Class XII · CBSE · Buddha Public School, Uttar Pradesh · 2021 · 85.4%</p>
+        <p>Class X · ICSE · Barrows Blue Bells School, Uttar Pradesh · 2019 · 70%</p>
+      </details>
+    </section>
+
+    <!-- Additional skills, training and community work -->
+    <section class="section background" aria-labelledby="background">
+      <h2 id="background">Skills &amp; achievements</h2>
+      <dl>
+        <dt>Programming</dt>
+        <dd>I work with Python, JavaScript, C, C++, Java and SQL. I’ve solved <a href="https://leetcode.com/u/Shivendrasrivastava/">500 problems on LeetCode</a> as of <time datetime="2026-12-29">29 December 2026</time>.</dd>
+        <dt>Training</dt>
+        <dd>I completed Python for Machine Learning and Data Science and an AI/ML workshop from GeeksforGeeks.</dd>
+        <dt>Campus leadership</dt>
+        <dd>As a campus ambassador and SPP for Thomso and Cognizance at IIT Roorkee, I coordinated logistics and shared event details with students. The event team gave me a letter of recommendation.</dd>
+      </dl>
+      <details class="extra">
+        <summary>More technical skills <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <p><strong>Data and web development</strong> · NumPy, Pandas, scikit-learn, TensorFlow, OpenCV, YOLOv8, NLP, REST APIs, Node.js, Express.js, Next.js and MySQL.</p>
+        <p><strong>CS fundamentals</strong> · Data structures and algorithms, object-oriented programming, operating systems, database management, networks and cybersecurity.</p>
+        <p><strong>Design and delivery</strong> · Client-server architecture, microservices concepts, distributed systems basics, Agile, SDLC, STLC, Git, GitHub and VS Code.</p>
+      </details>
     </section>
 
     <!-- Contact and public profiles -->
     <section class="section contact" aria-labelledby="contact">
       <h2 id="contact">Contact</h2>
       <p>Have a role where I could work on video, data or Python tools? <span>I’d love to hear about it.</span></p>
+      <div class="email-row">
+        <a id="email" href="mailto:shivendrasri999@gmail.com">shivendrasri999@gmail.com</a>
+        <button type="button" id="copy-email" hidden>Copy email</button>
+        <span id="copy-status" role="status"></span>
+      </div>
       <div class="actions">
         <a class="button primary" href="https://www.linkedin.com/in/shivendra-srivastava-72101124a/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://github.com/Shivendraaaa">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
