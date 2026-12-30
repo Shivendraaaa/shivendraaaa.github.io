@@ -1,6 +1,8 @@
 # Shivendra Srivastava
 
-My personal portfolio and twelve-frame counting illustration. Open `index.html` in a browser. All assets are local. No install, build step or server is needed.
+[Shivendra Srivastava’s software engineering portfolio](https://shivendraaaa.github.io/) features my [Python object tracking project](https://shivendraaaa.github.io/#object-tracking) and [GitHub Explorer](https://shivendraaaa.github.io/#github-explorer). Move the slider from frame 6 to 7 to see why a parcel detected in twelve frames counts only once.
+
+Open `index.html` in a browser. All assets are local. No install, build step or server is needed.
 
 ## Editing the site
 
@@ -10,5 +12,7 @@ My personal portfolio and twelve-frame counting illustration. Open `index.html` 
 - The sharing image is `assets/preview.png` (1200 × 630). If the site moves, update absolute addresses in `index.html`, `robots.txt`, `sitemap.xml` and the image.
 
 ## Hosting
+
+Keep the canonical homepage URL in both sitemap files and advertise the XML file in `robots.txt`. Update `lastmod` only for significant changes to the page. Section anchors share one page. Keep the profile links in the Person data consistent with the contact section.
 
 GitHub Pages serves this site from the root of `main` in `shivendraaaa.github.io`. Keep `index.html`, `.nojekyll`, the discovery files and `assets/` at the repository root. Keep the Google site verification tag in the homepage head. Commit edits to the publishing branch to update the site.
