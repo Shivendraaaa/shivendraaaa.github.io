@@ -475,3 +475,27 @@ h1 em { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:
   @keyframes appear {from{opacity:.4; transform:translateY(10px);} to{opacity:1;transform:none;}}
   @keyframes reveal {from{opacity:.35;} to{opacity:1;}}
 }
+.mounted .portrait {mask-image:linear-gradient(#000 0 81%,transparent 100%);mix-blend-mode:normal;}
+.mounted #robot,.mounted #edges {display:none;}
+#vr {clip-path:none;mask-image:none;cursor:pointer;touch-action:pan-y pinch-zoom;transition:none;}
+.vision.mounted::before {content:"";position:absolute;inset:2%;border-radius:50%;border:1px solid #ff986736;background:radial-gradient(circle,#fd64172e 36%,transparent 70%);box-shadow:0 0 0 14px #ff885006;}
+.vision.mounted.ice::before {border-color:#44cfff80;background:radial-gradient(circle,#00bfff44,transparent 70%);}
+.vision.mounted figcaption {bottom:1%;right:50%;transform:translateX(50%);width:max-content;}
+.mounted .portrait:focus-within {outline:3px solid var(--accent);outline-offset:2px;border-radius:12px;}
+#vr:focus-visible {outline:3px solid var(--accent);}
+.satellites {position:absolute;inset:4%;pointer-events:none;opacity:0;transform:rotate(-24deg) scaleY(.46);}
+.ice .satellites {opacity:1;}
+.satellites i {position:absolute;inset:-7%;border:1px solid #88e3ff66;border-radius:50%;}
+.satellites i::after {content:"";position:absolute;left:50%;top:-4px;background:#d9f9ff;box-shadow:0 0 14px 5px #00bcff88;width:9px;height:9px;border-radius:50%;}
+.satellites i:nth-child(2){inset:-1%;transform:rotate(120deg);animation-delay:-4s!important;}
+.satellites i:nth-child(3){inset:6%;transform:rotate(220deg);animation-delay:-7s!important;}
+.spark {position:absolute;pointer-events:none;left:48%;top:38%;font-size:1.7rem;color:#ff8742;}
+.ice .spark {color:#63dcff;}
+@media(prefers-reduced-motion:no-preference){
+  .ice .satellites i {animation:orbit 11s linear infinite;}
+  @keyframes orbit {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+}
+.mounted { overflow:clip; }
+.satellites { display:none; }
+.ice .satellites { display:block; }
+.mounted .portrait {overflow:hidden;}

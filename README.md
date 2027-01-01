@@ -6,7 +6,7 @@ Open `index.html` in a browser. All assets are local. No install, build step or 
 
 ## Interactions
 
-Switch on Edge detection to see a Sobel filter applied to the original AI-generated robot illustration in the browser. The compressed WebP is embedded in the HTML for offline use. The project filters select relevant work for each role. The cache example uses simulated request times. The production application and code are linked separately.
+The WebGL robot follows the pointer and responds to touch. Focus it and use arrow keys, Home or Enter. Edge detection runs a Sobel shader on the rendered model. A compressed local illustration and a CPU filter support browsers without WebGL. The project filters select relevant work for each role. The cache example uses simulated request times. The production application and code are linked separately.
 
 ## Editing the site
 
