@@ -133,191 +133,61 @@ const responses = [
 });
 requests.hidden = false;
 
-// Parametric drawing. Each curve is swept with a circular cross-section.
-// Precompute positions once per shape. A depth-sorted wire surface redraws
-// only after an input or resize, so there's no idle animation.
-function mountSculpture() {
-  const canvas = document.querySelector("#knot");
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  const {sin, cos, PI, hypot} = Math;
-  const shapes = [
-    ["Trefoil knot", t => [sin(t)+2*sin(2*t), cos(t)-2*cos(2*t), -1.18*sin(3*t)], .66],
-    ["Figure eight", t => [(2+cos(2*t))*cos(3*t), (2+cos(2*t))*sin(3*t), 1.25*sin(4*t)], .45],
-    ["Twisted ring", t => [2.38*cos(t), 2.38*sin(t), 1.28*cos(3*t)], .83]
-  ];
-  const count = 340, sides = 72;
-  let shape = 0, angle = 0, tilt = 0, start, scheduled = false;
-  const points = [], slices = [];
-  const unit = v => v.map(a => a / hypot(...v));
-  const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x];
-
-  function build() {
-    points.length = slices.length = 0;
-    const [name, curve, radius] = shapes[shape];
-    document.querySelector("#shape").textContent = name;
-    for (let i = 0; i < count; i++) {
-      const t = i*2*PI/count;
-      const center = curve(t), ahead = curve(t+.0001);
-      const tangent = unit(ahead.map((v,j) => v-center[j]));
-      const normal = unit(cross(tangent, [0,0,1]));
-      const binormal = cross(tangent,normal);
-      slices.push({i,center});
-      for (let j = 0; j < sides; j++) {
-        const p = 2*PI*j/sides + t;
-        const n = normal.map((v,k) => v*cos(p)+binormal[k]*sin(p));
-        const [x,y,z] = center.map((v,k) => v+radius*n[k]);
-        points.push({x,y,z,n});
-      }
-    }
-    angle = tilt = 0;
-    draw();
+// Compute a Sobel gradient once on demand. Subsequent sweeps are compositor effects.
+const robot = document.querySelector("#robot");
+const edges = document.querySelector("#edges");
+const scan = document.querySelector("#scan");
+const vision = document.querySelector(".vision");
+const context = edges.getContext("2d");
+let built = false;
+function detectEdges() {
+  const w = edges.width = edges.height = Math.min(1024,robot.naturalWidth);
+  context.drawImage(robot,0,0,w,w);
+  const pixels = context.getImageData(0,0,w,w);
+  const data = pixels.data;
+  const luma = new Uint8Array(w*w);
+  for (let i=0; i<luma.length; i++) {
+    const j = i*4;
+    luma[i] = .299*data[j] + .587*data[j+1] + .114*data[j+2];
   }
-
-  function draw() {
-    scheduled = false;
-    const size = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
-    if (!size) return;
-    if (canvas.width !== size) canvas.width = canvas.height = size;
-    const g = context;
-    g.setTransform(size/620,0,0,size/620,0,0);
-    g.clearRect(0,0,620,620);
-    const a = angle*PI/180 + .28, b = tilt*PI/180 + .26;
-    const ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);
-    const roll = -.30, cr = cos(roll), sr = sin(roll);
-    const depth = (x,y,z) => (z*ca - x*sa)*cb+y*sb;
-    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
-    for (const p of points) {
-      const x = p.x*ca+p.z*sa, y = p.y*cb-(p.z*ca-p.x*sa)*sb;
-      p.u = x*cr-y*sr;
-      p.v = x*sr+y*cr;
-      p.front = depth(...p.n);
-      p.light = .5-.22*p.n[0]-.28*p.n[1]+.08*p.z;
-      left = Math.min(left,p.u);
-      right = Math.max(right,p.u);
-      top = Math.min(top,p.v);
-      bottom = Math.max(bottom,p.v);
-    }
-    const scale = Math.min(89, 532/Math.max(right-left,bottom-top));
-    for (const p of points) {
-      p.u = 310 + (p.u-(left+right)/2)*scale;
-      p.v = 310 + (p.v-(bottom+top)/2)*scale;
-    }
-    for (const slice of slices) slice.z = depth(...slice.center);
-    slices.sort((s,t) => s.z-t.z);
-    // Faint guide orbits and evenly seeded dust around the surface.
-    g.strokeStyle = "rgba(131,218,201,.24)";
-    g.lineWidth = .7;
-    g.beginPath();
-    g.arc(310,310,278,0,2*PI);
-    g.stroke();
-    g.setLineDash([1,6]);
-    g.beginPath();
-    g.arc(310,310,289,0,2*PI);
-    g.stroke();
-    g.setLineDash([]);
-    for (let i=0;i<120;i++) {
-      const theta = i*PI/60, r = i%10 ? 274 : 268;
-      g.beginPath();
-      g.moveTo(310+r*cos(theta),310+r*sin(theta));
-      g.lineTo(310+278*cos(theta),310+278*sin(theta));
-      g.stroke();
-    }
-    for (let i=0;i<480;i++) {
-      const r = 300*Math.sqrt((i*137%499)/499);
-      const size = i%17 ? 1.2 : 2.6;
-      g.fillStyle = i%17 ? "#8ed7c66b" : "#acf8debb";
-      g.fillRect(310+r*cos(i*2.4),310+r*sin(i*2.4),size,size);
-    }
-    for (const {i,z} of slices) {
-      const row = i*sides, next = (i+1)%count*sides;
-      const fade = Math.max(.18,Math.min(1,.67+z*.19));
-      g.beginPath();
-      for (let j=0;j<sides;j++) {
-        const p = points[row+j], q = points[next+j], k = (j+1)%sides;
-        if (p.front < -.08) continue;
-        g.moveTo(p.u,p.v);
-        g.lineTo(q.u,q.v);
-        g.lineTo(points[next+k].u,points[next+k].v);
-        g.lineTo(points[row+k].u,points[row+k].v);
-        g.closePath();
-      }
-      g.fillStyle="#092122";
-      g.strokeStyle="#092122";
-      g.lineWidth=1;
-      g.fill();
-      g.stroke();
-      for (let j=0;j<sides;j+=start ? 2 : 1) {
-        const p = points[row+j], q = points[next+j], other = points[row+(j+(start ? 2 : 1))%sides];
-        if (p.front < -.05) continue;
-        const rim = (1-p.front)**3;
-        const light = Math.max(.14,Math.min(1,p.light*.94+rim*.65));
-        g.globalAlpha = Math.min(1,(.34+.72*light)*fade);
-        g.strokeStyle = light>.75 ? "#b5ffe8" : light>.43 ? "#6deac6" : "#37b7a9";
-        g.lineWidth = .45+light*.66;
-        g.beginPath();
-        g.moveTo(p.u,p.v);
-        g.lineTo(q.u,q.v);
-        g.stroke();
-        if (i%2 === 0) {
-          g.globalAlpha *= .55;
-          g.lineWidth = .65;
-          g.beginPath();
-          g.moveTo(p.u,p.v);
-          g.lineTo(other.u,other.v);
-          g.stroke();
-          g.fillStyle = "#e0fff5";
-          const w = i%8===0 && j%4===0 ? 2.2 : 1.25;
-          g.globalAlpha = Math.min(1,light*fade*1.5);
-          g.fillRect(p.u-w/2,p.v-w/2,w,w);
-        }
-      }
-      g.globalAlpha=1;
-    }
-    canvas.setAttribute("aria-valuenow",Math.round(angle));
-    canvas.setAttribute("aria-valuetext",shapes[shape][0]+", "+Math.round(angle)+" degrees");
-  }
-  function requestDraw() {
-    if (!scheduled) {
-      scheduled = true;
-      requestAnimationFrame(draw);
+  data.fill(0);
+  for (let y=1; y<w-1; y++) {
+    for (let x=1; x<w-1; x++) {
+      const i=y*w+x, a=i-w, b=i+w;
+      const gx=luma[a+1]-luma[a-1]+2*(luma[i+1]-luma[i-1])+luma[b+1]-luma[b-1];
+      const gy=luma[b+1]-luma[a+1]+2*(luma[b]-luma[a])+luma[b-1]-luma[a-1];
+      const edge = Math.sqrt(gx*gx+gy*gy);
+      const j=i*4;
+      data[j]=9+edge*1.9;
+      data[j+1]=7+edge*.86;
+      data[j+2]=6+edge*.40;
+      data[j+3]=255;
     }
   }
-  function rotate(degrees) {
-    angle = ((degrees + 180) % 360 + 360) % 360 - 180;
-    requestDraw();
-  }
-  canvas.addEventListener("pointerdown", e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    start = {x:e.clientX, y:e.clientY, angle, tilt};
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener("pointermove", e => {
-    if (!start || !canvas.hasPointerCapture(e.pointerId)) return;
-    const speed = 250/canvas.clientWidth;
-    if (e.pointerType !== "touch") tilt = start.tilt+(e.clientY-start.y)*speed;
-    rotate(start.angle+(e.clientX-start.x)*speed);
-  });
-  canvas.addEventListener("lostpointercapture", () => {
-    start = null;
-    requestDraw();
-  });
-  canvas.addEventListener("keydown", e => {
-    if (!["Home","End","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) return;
-    e.preventDefault();
-    if (e.key==="Home") {angle=tilt=0;requestDraw();}
-    else if (e.key==="End") {angle=180;requestDraw();}
-    else rotate(angle+(/Right|Up/.test(e.key) ? 10 : -10));
-  });
-  for (const [selector,step] of [["#prev-shape",-1],["#next-shape",1]]) {
-    document.querySelector(selector).addEventListener("click", () => {
-      shape = (shape+step+shapes.length)%shapes.length;
-      build();
-    });
-  }
-  canvas.parentElement.hidden=false;
-  build();
-  if (window.ResizeObserver) new ResizeObserver(requestDraw).observe(canvas);
-  else window.addEventListener("resize",requestDraw);
+  context.putImageData(pixels,0,0);
+  built=true;
 }
-mountSculpture();
+if (context) {
+  const ready = () => { scan.parentElement.hidden=false; };
+  if (robot.complete && robot.naturalWidth) ready();
+  else robot.addEventListener("load",ready,{once:true});
+  scan.addEventListener("click", () => {
+    if (!built) detectEdges();
+    const active = vision.classList.toggle("scanned");
+    scan.setAttribute("aria-pressed",active);
+    document.querySelector("#scan-help").textContent=active
+      ? "Showing orange edges where image brightness changes. Toggle to restore the original."
+      : "Toggle a Sobel filter to highlight changes in brightness across the illustration.";
+  });
+}
+
+// Move only on deliberate pointer input, without a continuous render loop.
+const portrait = vision.querySelector(".portrait");
+vision.addEventListener("pointermove",event=>{
+  if (!follow.matches || event.pointerType!=="mouse") return;
+  const rect=vision.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width-.5;
+  const y=(event.clientY-rect.top)/rect.height-.5;
+  portrait.style.transform="translate3d("+x*16+"px,"+y*10+"px,0)";
+});
+vision.addEventListener("pointerleave",()=>portrait.style.removeProperty("transform"));

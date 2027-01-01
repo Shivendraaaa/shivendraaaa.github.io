@@ -6,7 +6,7 @@ Open `index.html` in a browser. All assets are local. No install, build step or 
 
 ## Interactions
 
-Drag the 3D knot or use the arrow keys while it has focus. Home resets its orientation. The buttons switch curves. The geometry is drawn locally, with a static SVG when JavaScript is disabled. The project filters select relevant work for each role. The cache example uses simulated request times. The production application and code are linked separately.
+Switch on Edge detection to see a Sobel filter applied to the original AI-generated robot illustration in the browser. The compressed WebP is embedded in the HTML for offline use. The project filters select relevant work for each role. The cache example uses simulated request times. The production application and code are linked separately.
 
 ## Editing the site
 
